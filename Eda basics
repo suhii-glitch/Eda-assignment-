@@ -1,0 +1,123 @@
+-- Exploratory Data Analysis (EDA Basics) Assignment Solution
+-- Dataset: House_Price_India
+
+-- Load Dataset and Basic Checks
+-- Answer:
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("House Price India.csv")
+
+print(df.head())
+print(df.info())
+print(df.describe())
+
+-- Handle Missing Values (if any)
+df = df.dropna()
+
+-- Q1. Average, Median, Standard Deviation of House Prices
+-- Answer:
+avg_price = df['price'].mean()
+median_price = df['price'].median()
+std_price = df['price'].std()
+
+print(avg_price, median_price, std_price)
+
+-- Interpretation:
+-- Mean shows overall pricing level,
+-- Median helps detect skew,
+-- Std deviation shows price variability.
+
+-- Q2. Most Common Number of Bedrooms
+-- Answer:
+most_common_bedrooms = df['bedrooms'].mode()[0]
+print(most_common_bedrooms)
+
+-- Interpretation:
+-- The most frequent bedroom count represents typical housing demand.
+
+-- Q3. Check if Price Data is Skewed
+-- Answer:
+skewness = df['price'].skew()
+print(skewness)
+
+-- Interpretation:
+-- Positive skew → more high-price outliers
+-- Negative skew → more low-price clustering
+
+-- Q4. Average Price for Each Number of Bedrooms
+-- Answer:
+avg_price_bedrooms = df.groupby('bedrooms')['price'].mean()
+print(avg_price_bedrooms)
+
+-- Interpretation:
+-- More bedrooms generally lead to higher prices.
+
+-- Q5. Relationship between Living Area and Price
+-- Answer:
+correlation = df['sqft_living'].corr(df['price'])
+print(correlation)
+
+-- Interpretation:
+-- Strong positive correlation indicates larger houses have higher prices.
+
+-- Q6. Identify Anomalies (High Price but Low Area)
+-- Answer:
+anomalies = df[(df['price'] > df['price'].quantile(0.90)) & 
+               (df['sqft_living'] < df['sqft_living'].quantile(0.25))]
+
+print(anomalies)
+
+-- Interpretation:
+-- These could be premium-location properties or data errors.
+
+-- Q7. Compare Price by Floors and Waterfront
+-- Answer:
+floor_price = df.groupby('floors')['price'].mean()
+waterfront_price = df.groupby('waterfront')['price'].mean()
+
+print(floor_price)
+print(waterfront_price)
+
+-- Interpretation:
+-- Waterfront properties typically have significantly higher prices.
+-- Multi-floor houses may indicate premium construction.
+
+-- Q8. Minimum and Maximum House Price
+-- Answer:
+min_price = df['price'].min()
+max_price = df['price'].max()
+
+print(min_price, max_price)
+
+-- Interpretation:
+-- Shows market range and presence of luxury or budget segments.
+
+-- Q9. Location with Highest Average Price
+-- Answer:
+location_price = df.groupby('zipcode')['price'].mean()
+highest_location = location_price.idxmax()
+
+print(highest_location)
+
+-- Interpretation:
+-- Certain locations drive premium pricing due to demand or amenities.
+
+-- Q10. Final Insights
+-- Answer:
+
+-- Insight 1:
+-- Larger living area strongly increases house price.
+
+-- Insight 2:
+-- Waterfront properties have significantly higher value.
+
+-- Insight 3:
+-- Price distribution is positively skewed,
+-- indicating presence of luxury properties.
+
+-- Insight 4:
+-- Bedroom count positively impacts average price.
+
+-- Insight 5:
+-- Certain zipcodes dominate high-value housing markets.
